@@ -1,0 +1,99 @@
+abstract class Phone {
+
+    
+    private int batteryLevel;
+
+    
+    protected String brand;
+    protected String model;
+
+    
+    public Phone(String brand, String model, int batteryLevel) {
+        this.brand = brand;
+        this.model = model;
+        this.batteryLevel = batteryLevel;
+    }
+
+    
+    public int getBatteryLevel() {
+        return batteryLevel;
+    }
+
+    
+    public void setBatteryLevel(int batteryLevel) {
+        if (batteryLevel >= 0 && batteryLevel <= 100) {
+            this.batteryLevel = batteryLevel;
+        }
+    }
+
+    
+    public void displayInfo() {
+        System.out.println("Brand: " + brand);
+        System.out.println("Model: " + model);
+        System.out.println("Battery Level: " + batteryLevel + "%");
+    }
+
+    
+    public abstract void makeCall();
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        
+        SmartPhone smartPhone = new SmartPhone("Samsung", "Galaxy S25", 85);
+
+        
+        BasicPhone basicPhone = new BasicPhone("Nokia", "105", 60);
+
+        System.out.println("===== SMART PHONE =====");
+        smartPhone.displayInfo();
+        smartPhone.makeCall();
+        smartPhone.browseInternet();
+
+        System.out.println();
+
+        System.out.println("===== BASIC PHONE =====");
+        basicPhone.displayInfo();
+        basicPhone.makeCall();
+        basicPhone.sendSMS();
+    }
+
+}
+class SmartPhone extends Phone {
+
+    
+    public SmartPhone(String brand, String model, int batteryLevel) {
+        super(brand, model, batteryLevel);
+    }
+
+    
+    @Override
+    public void makeCall() {
+        System.out.println("SmartPhone is making a video call.");
+    }
+
+    
+    public void browseInternet() {
+        System.out.println("Browsing the internet...");
+    }
+}
+class BasicPhone extends Phone {
+
+    
+    public BasicPhone(String brand, String model, int batteryLevel) {
+        super(brand, model, batteryLevel);
+    }
+
+    
+    @Override
+    public void makeCall() {
+        System.out.println("BasicPhone is making a voice call.");
+    }
+
+    
+    public void sendSMS() {
+        System.out.println("Sending a text message...");
+    }
+}
